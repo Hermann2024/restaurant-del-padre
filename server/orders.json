@@ -1,0 +1,112 @@
+{
+  "nextNumber": 3,
+  "orders": [
+    {
+      "id": "ord_1795982520209_wv3ryi",
+      "number": 2,
+      "status": "nouvelle",
+      "type": "surplace",
+      "payment": "sur_place",
+      "customer": {
+        "name": "lya",
+        "phone": "0678675645",
+        "address": "104 rue Alfred delecourt 59150 wattrelos"
+      },
+      "items": [
+        {
+          "id": "padre",
+          "name": "Padre",
+          "desc": "Tomate, mozzarella, nduja, poivrons, aubergines, gorgonzola, oignons",
+          "qty": 1,
+          "unitPrice": 13,
+          "note": ""
+        },
+        {
+          "id": "marinara",
+          "name": "Marinara",
+          "desc": "Tomate, ail, origan",
+          "qty": 1,
+          "unitPrice": 9,
+          "note": ""
+        },
+        {
+          "id": "romana",
+          "name": "Romana",
+          "desc": "Tomate, mozzarella, anchois",
+          "qty": 1,
+          "unitPrice": 10,
+          "note": ""
+        },
+        {
+          "id": "panzerotti-bianca",
+          "name": "Panzerotti Bianca",
+          "desc": "Crème, jambon blanc, mozzarella",
+          "qty": 1,
+          "unitPrice": 9,
+          "note": ""
+        },
+        {
+          "id": "pates-carbonara",
+          "name": "Pâtes Carbonara",
+          "desc": "Penne, spaghetti ou tagliatelle",
+          "qty": 1,
+          "unitPrice": 12,
+          "note": ""
+        },
+        {
+          "id": "tiramisu",
+          "name": "Tiramisu",
+          "desc": "Classique ou spéculoos",
+          "qty": 1,
+          "unitPrice": 6,
+          "note": ""
+        },
+        {
+          "id": "bambino",
+          "name": "Menu Bambino",
+          "desc": "Petite pizza ou pâtes + cookies + soft",
+          "qty": 2,
+          "unitPrice": 8,
+          "note": ""
+        }
+      ],
+      "note": "sans sel",
+      "total": 75,
+      "createdAt": 1795982520209,
+      "updatedAt": 1795982520209
+    },
+    {
+      "id": "ord_1795981652812_uq5hmk",
+      "number": 1,
+      "status": "nouvelle",
+      "type": "emporter",
+      "customer": {
+        "name": "Test Client",
+        "phone": "0600000000",
+        "address": ""
+      },
+      "items": [
+        {
+          "id": "margherita",
+          "name": "Margherita",
+          "desc": "Tomate, mozzarella",
+          "qty": 2,
+          "unitPrice": 9,
+          "note": ""
+        },
+        {
+          "id": "tiramisu",
+          "name": "Tiramisu",
+          "desc": "",
+          "qty": 1,
+          "unitPrice": 6,
+          "note": ""
+        }
+      ],
+      "note": "Bien cuite",
+      "total": 24,
+      "createdAt": 1795981652812,
+      "updatedAt": 1795981652812
+    }
+  ]
+}

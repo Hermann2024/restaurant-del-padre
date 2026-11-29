@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi commande — Osteria Del Padre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/orders.css" />
+</head>
+<body class="suivi-body">
+  <header class="app-header">
+    <a class="brand" href="/">
+      <span class="mark">ODP</span>
+      <span>Osteria Del Padre</span>
+    </a>
+    <nav class="app-nav">
+      <a href="/commander">Commander</a>
+      <a href="/suivi" class="is-active">Suivi</a>
+    </nav>
+  </header>
+
+  <main class="wrap suivi-wrap">
+    <header class="suivi-intro">
+      <p class="suivi-kicker">Suivi en direct</p>
+      <h1 class="page-title">Ma commande</h1>
+      <p class="lead">Entrez le numéro reçu après votre commande pour suivre sa préparation.</p>
+    </header>
+
+    <form class="suivi-lookup" id="lookupForm">
+      <label class="suivi-lookup-label" for="orderNumber">Numéro de commande</label>
+      <div class="suivi-lookup-row">
+        <span class="suivi-lookup-hash" aria-hidden="true">#</span>
+        <input id="orderNumber" name="number" type="number" min="1" required placeholder="12" inputmode="numeric" autocomplete="off" />
+        <button class="btn" type="submit">Voir</button>
+      </div>
+    </form>
+
+    <div id="alert" class="flash suivi-flash" hidden></div>
+
+    <section class="suivi-result" id="result" hidden aria-live="polite">
+      <div class="suivi-hero">
+        <p class="suivi-hero-label">Commande</p>
+        <p class="suivi-hero-number" id="resNumber">—</p>
+        <p class="suivi-hero-status">
+          <span class="badge" id="resBadge">—</span>
+        </p>
+        <p class="suivi-hero-meta">
+          <span id="resType"></span>
+          <span class="suivi-dot" aria-hidden="true"></span>
+          <span id="resCustomer"></span>
+        </p>
+      </div>
+
+      <ol class="suivi-timeline" id="timeline" aria-label="Progression de la commande">
+        <li class="suivi-step" data-step="nouvelle">
+          <span class="suivi-step-marker"></span>
+          <span class="suivi-step-body">
+            <strong>Reçue</strong>
+            <span>La cuisine a votre commande</span>
+          </span>
+        </li>
+        <li class="suivi-step" data-step="preparation">
+          <span class="suivi-step-marker"></span>
+          <span class="suivi-step-body">
+            <strong>En préparation</strong>
+            <span>Au four et en cuisine</span>
+          </span>
+        </li>
+        <li class="suivi-step" data-step="pret">
+          <span class="suivi-step-marker"></span>
+          <span class="suivi-step-body">
+            <strong>Prête</strong>
+            <span>Venez au resto · payez sur place</span>
+          </span>
+        </li>
+      </ol>
+
+      <div class="suivi-details">
+        <h2 class="suivi-details-title">Détail</h2>
+        <ul class="suivi-items" id="resItems"></ul>
+        <p id="resNote" class="suivi-note" hidden></p>
+        <div class="suivi-total">
+          <span>Total</span>
+          <strong id="resTotal">0€</strong>
+        </div>
+        <p class="suivi-pay">Paiement sur place au restaurant</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/suivi.js"></script>
+</body>
+</html>

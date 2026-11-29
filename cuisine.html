@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuisine — Osteria Del Padre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/orders.css" />
+</head>
+<body class="kitchen-body">
+  <section class="kitchen-lock" id="lockScreen">
+    <form class="kitchen-lock-card" id="lockForm">
+      <span class="mark" style="margin:0 auto;color:var(--paper)">ODP</span>
+      <h1>Cuisine</h1>
+      <p>Entrez le code pour accéder aux commandes</p>
+      <input
+        id="pinInput"
+        name="pin"
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        autocomplete="one-time-code"
+        placeholder="••••"
+        maxlength="8"
+        required
+      />
+      <button class="btn" type="submit">Ouvrir l’écran cuisine</button>
+      <div class="kitchen-lock-error" id="lockError" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <div id="kitchenApp" hidden>
+    <header class="app-header kitchen-header">
+      <div class="brand">
+        <span class="mark">ODP</span>
+        <span>Cuisine · Commandes</span>
+      </div>
+      <div class="kitchen-meta">
+        <span id="liveStatus"><span class="dot off" id="liveDot"></span>Temps réel</span>
+        <span id="clock"></span>
+        <button type="button" class="btn btn-sm btn-ghost" id="logoutBtn" style="color:inherit;border-color:rgba(246,241,232,0.25)">Quitter</button>
+      </div>
+    </header>
+
+    <main class="k-grid" id="board" aria-live="polite"></main>
+  </div>
+
+  <script src="/js/kitchen.js"></script>
+</body>
+</html>

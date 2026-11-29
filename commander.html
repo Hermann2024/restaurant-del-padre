@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commander — Osteria Del Padre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/orders.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/">
+      <span class="mark">ODP</span>
+      <span>Osteria Del Padre</span>
+    </a>
+    <nav class="app-nav">
+      <a href="/" class="hide-sm">Site</a>
+      <a href="/commander" class="is-active">Commander</a>
+      <a href="/suivi">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="orderApp">
+    <section id="orderFlow">
+      <h1 class="page-title">Passer commande</h1>
+      <p class="lead">Choisissez vos plats, validez, notez votre numéro — la cuisine s’occupe du reste. Le paiement se fait toujours sur place.</p>
+
+      <div class="steps" aria-label="Comment ça marche">
+        <div class="step">
+          <strong>1. Mode</strong>
+          <span>Sur place, à emporter ou livraison</span>
+        </div>
+        <div class="step">
+          <strong>2. Panier</strong>
+          <span>Ajoutez les plats de la carte</span>
+        </div>
+        <div class="step">
+          <strong>3. Coordonnées</strong>
+          <span>Nom + téléphone (adresse si livraison)</span>
+        </div>
+        <div class="step">
+          <strong>4. Numéro</strong>
+          <span>Puis paiement sur place au restaurant</span>
+        </div>
+      </div>
+
+      <div class="flash" style="margin-bottom:1.25rem">
+        <strong>Paiement sur place uniquement</strong> — aucun paiement en ligne. Vous réglez au restaurant (espèces ou carte) à la récupération ou au service.
+      </div>
+
+      <div id="alert" class="flash error" hidden></div>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>La carte</h2>
+          <div class="type-row" id="typeRow" role="group" aria-label="Type de commande">
+            <button type="button" class="chip is-active" data-type="emporter">À emporter</button>
+            <button type="button" class="chip" data-type="livraison">Livraison</button>
+            <button type="button" class="chip" data-type="surplace">Sur place</button>
+          </div>
+          <div class="cat-tabs" id="catTabs"></div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <aside class="panel" id="cartPanel">
+          <h2>Votre commande</h2>
+          <div id="cartEmpty" class="empty">Votre panier est vide. Ajoutez des plats à gauche.</div>
+          <div class="cart-lines" id="cartLines" hidden></div>
+
+          <form id="checkoutForm" hidden>
+            <div class="pay-box">
+              <p class="pay-title">Paiement</p>
+              <label class="pay-option is-checked">
+                <input type="radio" name="payment" value="sur_place" checked />
+                <span>
+                  <strong>Payer sur place</strong>
+                  <small>Au restaurant — pas de paiement en ligne</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Nom / prénom *
+                <input name="name" required autocomplete="name" placeholder="Ex. Marie Dupont" />
+              </label>
+              <label>
+                Téléphone *
+                <input name="phone" required type="tel" autocomplete="tel" placeholder="06 …" />
+              </label>
+              <label id="addressField" hidden>
+                Adresse de livraison *
+                <textarea name="address" rows="2" placeholder="N°, rue, code postal, ville"></textarea>
+              </label>
+              <label>
+                Note pour la cuisine (optionnel)
+                <textarea name="note" rows="2" placeholder="Ex. sans oignons, bien cuite…"></textarea>
+              </label>
+            </div>
+            <div class="total-row">
+              <span>À payer sur place</span>
+              <strong id="cartTotal">0€</strong>
+            </div>
+            <button class="btn" type="submit" id="submitBtn" style="width:100%">Valider la commande</button>
+            <p class="empty" style="margin-top:0.75rem">
+              Après validation : un <strong>numéro de commande</strong>, puis vous payez sur place au restaurant.
+            </p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="confirmView" class="confirm-card" hidden>
+      <p>Commande enregistrée</p>
+      <div class="confirm-number" id="confirmNumber">—</div>
+      <p class="pay-tag">À payer sur place · <span id="confirmTotal">0€</span></p>
+      <p>Montrez ou citez ce numéro au restaurant.</p>
+      <ol>
+        <li>La cuisine reçoit votre commande en direct.</li>
+        <li>Statut : <strong id="confirmStatus">Nouvelle</strong> → En préparation → Prête.</li>
+        <li>Suivez l’avancement avec votre numéro.</li>
+        <li><strong>Payez sur place</strong> au restaurant (espèces ou carte) lors du retrait ou du service.</li>
+      </ol>
+      <p class="confirm-address">
+        9 Place Charles Roussel, 59200 Tourcoing · 03 20 36 66 60
+      </p>
+      <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn" id="suiviLink" href="/suivi">Suivre ma commande</a>
+        <button type="button" class="btn btn-ghost" id="newOrderBtn">Nouvelle commande</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/menu-data.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>
