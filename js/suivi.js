@@ -86,7 +86,7 @@
   }
 
   async function fetchOrder(n) {
-    const res = await fetch(`/api/orders/${n}`);
+    const res = await fetch(window.odpUrl(`/api/orders/${n}`));
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Introuvable");
     return data.order;
@@ -113,7 +113,7 @@
     e.preventDefault();
     const n = Number(new FormData(form).get("number"));
     if (!n) return;
-    history.replaceState(null, "", `/suivi?n=${n}`);
+    history.replaceState(null, "", window.odpUrl(`/suivi?n=${n}`));
     lookup(n);
   });
 

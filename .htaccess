@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Pages propres
+RewriteRule ^commander/?$ commander.html [L]
+RewriteRule ^cuisine/?$ cuisine.html [L]
+RewriteRule ^suivi/?$ suivi.html [L]
+
+# API → PHP
+RewriteRule ^api/(.*)$ api/index.php?__path=$1 [QSA,L]

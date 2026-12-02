@@ -199,7 +199,7 @@
     btn.textContent = "Envoi…";
 
     try {
-      const res = await fetch("/api/orders", {
+      const res = await fetch(window.odpUrl("/api/orders"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -214,7 +214,7 @@
       document.getElementById("confirmStatus").textContent =
         STATUS_LABEL[order.status] || order.status;
       document.getElementById("confirmTotal").textContent = money(order.total);
-      document.getElementById("suiviLink").href = `/suivi?n=${order.number}`;
+      document.getElementById("suiviLink").href = window.odpUrl(`/suivi?n=${order.number}`);
       cart = [];
       checkoutForm.reset();
       const payRadio = checkoutForm.querySelector('input[name="payment"]');

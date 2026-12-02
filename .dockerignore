@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+*.log
+.DS_Store
+deploy-ftp.py
+api/data
+server/orders.json
+server/orders.json.migrated
+README.md

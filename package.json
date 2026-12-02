@@ -9,7 +9,9 @@
     "dev": "node server/index.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^4.21.2",
+    "mysql2": "^3.24.6",
     "uuid": "^11.0.5"
   }
 }

@@ -4,3 +4,6 @@ node_modules/
 *.log
 .cache/
 dist/
+server/orders.json
+server/orders.json.migrated
+

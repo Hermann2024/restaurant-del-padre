@@ -887,3 +887,24 @@ ul {
     transition: none;
   }
 }
+
+/* modern architecture hero — top-left */
+.hero{align-items:start!important}
+.hero-inner,.hero-content,.hero__content{
+  text-align:left!important;
+  margin-left:clamp(1.25rem,4vw,3rem)!important;
+  margin-right:auto!important;
+  margin-top:clamp(5.5rem,12vh,7.5rem)!important;
+  margin-bottom:auto!important;
+  width:min(740px,calc(100% - clamp(2.5rem,8vw,6rem)))!important;
+  justify-self:start;
+  padding-left:0;
+}
+.hero .lead,.hero-lead,.hero__hook,.hero-proof,.hero .kicker,.brand-hero{
+  margin-inline:0!important;
+  margin-left:0!important;
+  margin-right:auto!important;
+  text-align:left!important;
+}
+.hero-cta,.hero-actions,.hero__actions{justify-content:flex-start!important}
+.page-hero .container,.page-hero{text-align:left}

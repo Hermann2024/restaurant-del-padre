@@ -27,6 +27,7 @@
   let orders = [];
   let es = null;
   let clockTimer = null;
+  let pollTimer = null;
 
   function getToken() {
     return sessionStorage.getItem(TOKEN_KEY) || "";
@@ -158,7 +159,7 @@
   }
 
   async function setStatus(number, status) {
-    const res = await fetch(`/api/orders/${number}/status`, {
+    const res = await fetch(window.odpUrl(`/api/orders/${number}/status`), {
       method: "PATCH",
       headers: authHeaders(),
       body: JSON.stringify({ status }),
@@ -195,7 +196,7 @@
   }
 
   async function load() {
-    const res = await fetch("/api/orders?active=1", {
+    const res = await fetch(window.odpUrl("/api/orders?active=1"), {
       headers: authHeaders(),
     });
     if (res.status === 401) {
@@ -214,7 +215,7 @@
       es = null;
     }
     const token = encodeURIComponent(getToken());
-    es = new EventSource(`/api/orders/stream?token=${token}`);
+    es = new EventSource(window.odpUrl(`/api/orders/stream?token=${token}`));
     es.addEventListener("order", (ev) => {
       try {
         upsert(JSON.parse(ev.data));
@@ -245,12 +246,20 @@
       }, 1000);
     }
     load().then(connectSSE);
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (getToken()) load();
+    }, 5000);
   }
 
   function lock() {
     if (es) {
       es.close();
       es = null;
+    }
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
     }
     clearToken();
     orders = [];
@@ -267,7 +276,7 @@
     lockError.textContent = "";
     const pin = pinInput.value.trim();
     try {
-      const res = await fetch("/api/kitchen/login", {
+      const res = await fetch(window.odpUrl("/api/kitchen/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pin }),
@@ -284,7 +293,7 @@
 
   logoutBtn.addEventListener("click", async () => {
     try {
-      await fetch("/api/kitchen/logout", {
+      await fetch(window.odpUrl("/api/kitchen/logout"), {
         method: "POST",
         headers: authHeaders(),
       });
@@ -298,7 +307,7 @@
       lock();
       return;
     }
-    const res = await fetch("/api/kitchen/check", {
+    const res = await fetch(window.odpUrl("/api/kitchen/check"), {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();

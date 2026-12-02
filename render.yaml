@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: restodelpadre
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE
+        value: json
+      - key: KITCHEN_PIN
+        value: "1984"
